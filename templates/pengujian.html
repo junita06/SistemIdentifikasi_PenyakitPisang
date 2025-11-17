@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block title %}Pengujian Akurasi | PisaLab.id{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #f8faf7;
+    }
+    .pengujian-bg {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f8faf7 0%, #eafbe6 100%);
+        position: relative;
+        padding: 40px 20px;
+    }
+    .pengujian-card {
+        background: #fff;
+        border-radius: 32px;
+        box-shadow: 0 15px 40px rgba(22,76,50,0.15);
+        max-width: 600px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        color: #164C32;
+        border: 4px solid #eafbe6;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+    .pengujian-card:hover {
+        transform: translateY(-5px);
+    }
+    .pengujian-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #164C32;
+        margin-bottom: 30px;
+        text-align: center;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 2px rgba(22,76,50,0.1);
+    }
+    .pengujian-subtitle {
+        font-size: 1.1rem;
+        color: #219150;
+        text-align: center;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+    .upload-area {
+        width: 100%;
+        border: 3px dashed #219150;
+        border-radius: 20px;
+        padding: 40px 20px;
+        text-align: center;
+        background: #f8faf7;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .upload-area:hover {
+        border-color: #164C32;
+        background: #eafbe6;
+    }
+    .upload-area input[type="file"] {
+        display: none;
+    }
+    .upload-icon {
+        font-size: 3rem;
+        color: #219150;
+        margin-bottom: 15px;
+    }
+    .upload-text {
+        font-size: 1.1rem;
+        color: #164C32;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .upload-hint {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    .class-selection {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    .class-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #164C32;
+        margin-bottom: 15px;
+        display: block;
+    }
+    .class-select {
+        width: 100%;
+        padding: 15px 20px;
+        border: 2px solid #eafbe6;
+        border-radius: 16px;
+        font-size: 1rem;
+        color: #164C32;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .class-select:focus {
+        outline: none;
+        border-color: #219150;
+        box-shadow: 0 0 0 3px rgba(33, 145, 80, 0.1);
+    }
+    .btn-test {
+        background: linear-gradient(135deg, #164C32 0%, #219150 100%);
+        color: #fff;
+        border: none;
+        padding: 18px 40px;
+        border-radius: 16px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(22,76,50,0.15);
+        letter-spacing: 0.5px;
+    }
+    .btn-test:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(22,76,50,0.2);
+        background: linear-gradient(135deg, #219150 0%, #164C32 100%);
+    }
+    .btn-test:active {
+        transform: translateY(1px);
+    }
+    .error-message {
+        background: #fee;
+        color: #c33;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border: 2px solid #fcc;
+        font-weight: 600;
+    }
+    .info-box {
+        background: #e8f5e8;
+        border: 2px solid #219150;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    .info-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 10px;
+    }
+    .info-text {
+        font-size: 0.95rem;
+        color: #164C32;
+        line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+        .pengujian-card {
+            max-width: 95vw;
+            padding: 30px 20px;
+            border-radius: 24px;
+        }
+        .pengujian-title {
+            font-size: 1.8rem;
+        }
+        .upload-area {
+            padding: 30px 15px;
+        }
+        .upload-icon {
+            font-size: 2.5rem;
+        }
+        .btn-test {
+            padding: 16px 30px;
+            font-size: 1.1rem;
+        }
+    }
+</style>
+
+<div class="pengujian-bg">
+    <div class="pengujian-card">
+        <div class="pengujian-title">🧪 Pengujian Akurasi</div>
+        <div class="pengujian-subtitle">
+            Upload gambar daun pisang dan pilih kelas yang diharapkan untuk menguji akurasi model dengan 5 variasi kondisi berbeda
+        </div>
+        
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="info-box">
+            <div class="info-title">ℹ️ Informasi Pengujian</div>
+            <div class="info-text">
+                Sistem akan membuat 5 variasi gambar: Asli, Pencahayaan redup, Sudut miring, Blur ringan, dan Kontras tinggi. 
+                Kemudian akan menguji akurasi prediksi untuk setiap variasi dan menampilkan hasil dalam bentuk tabel.
+            </div>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data" id="testForm">
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Klik untuk upload gambar</div>
+                <div class="upload-hint">Format: JPG, PNG, JPEG</div>
+                <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,.png" onchange="updateFileName()">
+            </div>
+            
+            <div class="class-selection">
+                <label for="expectedClass" class="class-label">Pilih Kelas yang Diharapkan:</label>
+                <select name="expected_class" id="expectedClass" class="class-select" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    {% for key, value in classes.items() %}
+                    <option value="{{ key }}">{{ value }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-test">🚀 Mulai Pengujian</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function updateFileName() {
+    const fileInput = document.getElementById('fileInput');
+    const uploadText = document.querySelector('.upload-text');
+    
+    if (fileInput.files.length > 0) {
+        uploadText.textContent = fileInput.files[0].name;
+    } else {
+        uploadText.textContent = 'Klik untuk upload gambar';
+    }
+}
+
+// Drag and drop functionality
+const uploadArea = document.querySelector('.upload-area');
+const fileInput = document.getElementById('fileInput');
+
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '#164C32';
+    uploadArea.style.background = '#eafbe6';
+});
+
+uploadArea.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    uploadArea.style.borderColor = '#219150';
+    uploadArea.style.background = '#f8faf7';
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        updateFileName();
+    }
+    uploadArea.style.borderColor = '#219150';
+    uploadArea.style.background = '#f8faf7';
+});
+</script>
+{% endblock %} 

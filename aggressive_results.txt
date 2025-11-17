@@ -1,0 +1,26 @@
+HASIL OPTIMASI AGRESIF LVQ
+==================================================
+
+Training Accuracy: 0.9888 (98.88%)
+Validation Accuracy: 0.8450 (84.50%)
+Test Accuracy: 0.8480 (84.80%)
+
+Classification Report (Test Set):
+                 precision    recall  f1-score   support
+
+ black_sigatoka       0.82      0.74      0.78        50
+   healthy_leaf       0.90      0.88      0.89        50
+   moko_disease       0.85      0.78      0.81        50
+ panama_disease       0.81      0.88      0.85        50
+yellow_sigatoka       0.86      0.96      0.91        50
+
+       accuracy                           0.85       250
+      macro avg       0.85      0.85      0.85       250
+   weighted avg       0.85      0.85      0.85       250
+
+Confusion Matrix (Test Set):
+[[37  4  3  2  4]
+ [ 4 44  0  0  2]
+ [ 3  0 39  8  0]
+ [ 0  0  4 44  2]
+ [ 1  1  0  0 48]]

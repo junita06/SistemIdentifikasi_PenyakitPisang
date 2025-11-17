@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Kontak | PisaLab.id{% endblock %}
+
+{% block head %}
+<style>
+    .contact-hero {
+        width: 100%;
+        background: linear-gradient(120deg, #eafbe6 0%, #fff 100%);
+        min-height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 0 12px 0;
+        position: relative;
+        text-align: center;
+    }
+    .contact-hero-title {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #164C32;
+        margin-bottom: 8px;
+    }
+    .contact-hero-desc {
+        font-size: 1.08rem;
+        color: #3a3a3a;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 400;
+    }
+    .contact-cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        justify-content: center;
+        align-items: stretch;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 32px 0 48px 0;
+    }
+    .contact-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(22,76,50,0.10);
+        padding: 32px 28px 28px 28px;
+        flex: 1 1 260px;
+        min-width: 220px;
+        max-width: 320px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.18s, box-shadow 0.18s;
+        position: relative;
+        text-align: center;
+    }
+    .contact-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 8px 32px rgba(22,76,50,0.16);
+    }
+    .contact-card-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FFE600 60%, #eafbe6 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: #164C32;
+        box-shadow: 0 2px 8px rgba(22,76,50,0.08);
+    }
+    .contact-card-title {
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 8px;
+    }
+    .contact-card-desc {
+        font-size: 1.03rem;
+        color: #3a3a3a;
+        margin-bottom: 0;
+    }
+    .contact-card-action {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+    }
+    .contact-card-action a {
+        background: #164C32;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 22px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.18s, transform 0.18s;
+        box-shadow: 0 2px 8px rgba(22,76,50,0.10);
+        margin: 0 4px;
+    }
+    .contact-card-action a:hover {
+        background: #219150;
+        transform: translateY(-2px) scale(1.04);
+    }
+    @media (max-width: 900px) {
+        .contact-cards-container {
+            flex-direction: column;
+            gap: 22px;
+            padding: 24px 0 32px 0;
+        }
+        .contact-card {
+            max-width: 98vw;
+            min-width: 0;
+            margin: 0 auto;
+        }
+    }
+    @media (max-width: 600px) {
+        .contact-hero-title {
+            font-size: 1.2rem;
+        }
+        .contact-hero-desc {
+            font-size: 0.98rem;
+        }
+        .contact-card {
+            padding: 18px 8px 14px 8px;
+        }
+        .contact-card-title {
+            font-size: 1.02rem;
+        }
+        .contact-card-desc {
+            font-size: 0.95rem;
+        }
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="contact-hero">
+    <div>
+        <div class="contact-hero-title">Hubungi PisaLab.id</div>
+        <div class="contact-hero-desc">
+            Untuk pertanyaan, saran, atau informasi lebih lanjut, silakan hubungi kami melalui kontak berikut:
+        </div>
+    </div>
+</div>
+<div class="contact-cards-container">
+    <div class="contact-card">
+        <div class="contact-card-icon"><i class="fa fa-phone"></i></div>
+        <div class="contact-card-title">Telepon</div>
+        <div class="contact-card-desc">+62 819-9693-1326</div>
+        <div class="contact-card-action">
+            <a href="https://wa.me/6281996931326" target="_blank"><i class="fa fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+    <div class="contact-card">
+        <div class="contact-card-icon"><i class="fa fa-envelope"></i></div>
+        <div class="contact-card-title">Email</div>
+        <div class="contact-card-desc">junitaromauli0606@gmail.com</div>
+        <div class="contact-card-action">
+            <a href="mailto:junitaromauli0606@gmail.com"><i class="fa fa-paper-plane"></i> Kirim Email</a>
+        </div>
+    </div>
+    <div class="contact-card">
+        <div class="contact-card-icon"><i class="fa fa-map-marker"></i></div>
+        <div class="contact-card-title">Alamat</div>
+        <div class="contact-card-desc">Bireuen, Aceh, Indonesia</div>
+        <div class="contact-card-action">
+            <a href="https://www.google.com/maps/place/Bireuen,+Aceh,+Indonesia" target="_blank">
+                <i class="fa fa-map"></i> Lihat Google Maps
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

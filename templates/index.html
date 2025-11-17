@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+{% block title %}PisaLab.id - Deteksi Penyakit Pisang{% endblock %}
+{% block head %}
+<style>
+    .hero {
+        width: 100%;
+        background-image: url('/static/gambarbg.png');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center -60px;
+        min-height: 60vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 80px 50px 0 50px;
+        margin-bottom: 0;
+        overflow: hidden;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        color: white;
+        max-width: 800px;
+    }
+    .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    .hero-content span {
+        color: #FFE600;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+    .cta-button {
+        display: inline-block;
+        background-color: #FFE600;
+        color: #333;
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        margin-bottom: 32px;
+    }
+    .cta-button:hover {
+        background-color: #D8B800;
+    }
+    .slider-dots {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        z-index: 2;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .dot {
+        width: 30px;
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.5);
+        margin: 0 5px;
+        border-radius: 2px;
+    }
+    .dot.active {
+        background-color: #FFFFFF;
+    }
+    .features {
+        padding: 50px;
+        background-color: #fff;
+        position: relative;
+        margin-top: 0;
+    }
+    .features-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #12543A;
+        border-radius: 20px;
+        padding: 40px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+    .features-content {
+        flex: 1;
+        padding-right: 20px;
+    }
+    .features-title {
+        font-size: 2rem;
+        color: #FFE600;
+        margin-bottom: 20px;
+    }
+    .features-list {
+        list-style: none;
+    }
+    .features-list li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+    }
+    .features-list li::before {
+        content: "•";
+        color: white;
+        font-size: 1.5rem;
+        margin-right: 10px;
+    }
+    .features-image {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-width: 220px;
+    }
+    .circle-bg {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 260px;
+        height: 260px;
+        background: rgba(180, 200, 100, 0.25);
+        border-radius: 50%;
+        z-index: 1;
+        transform: translate(10px, 40px);
+    }
+    .banana-img {
+        position: relative;
+        z-index: 2;
+        width: 180px;
+        max-width: 60vw;
+        height: auto;
+        object-fit: contain;
+        background: none;
+        margin-right: 20px;
+    }
+    .sparkle {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .footer {
+        background-color: #4A7F3A;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    .footer h2 {
+        font-size: 1.5rem;
+        color: #FFE600;
+    }
+    @media (max-width: 700px) {
+        .hero {
+            padding: 30px 5vw 0 5vw;
+            min-height: 340px;
+            margin-bottom: 0;
+            overflow: hidden;
+        }
+        .hero-content {
+            max-width: 100%;
+        }
+        .hero-content h1 {
+            font-size: 2rem;
+        }
+        .hero-content p {
+            font-size: 1rem;
+        }
+        .cta-button {
+            font-size: 1rem;
+            padding: 12px 18px;
+        }
+        .slider-dots {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            bottom: 12px;
+        }
+        .features-container {
+            flex-direction: column;
+            padding: 20px 10px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .features-content {
+            padding-right: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .features-image {
+            min-width: 120px;
+            justify-content: center !important;
+        }
+        .circle-bg {
+            width: 120px;
+            height: 120px;
+            transform: translate(5px, 10px);
+            left: 50%;
+            right: auto;
+            margin-left: -60px;
+        }
+        .banana-img {
+            width: 90px;
+            margin-right: 0;
+            margin-left: 0;
+            display: block;
+            margin: 0 auto;
+        }
+        .sparkle {
+            display: none;
+        }
+        .features {
+            margin-top: 0 !important;
+        }
+    }
+    @media (max-width: 600px) {
+        .hero {
+            padding: 32px 12px 0 12px;
+            min-height: 280px;
+            margin-bottom: 0;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 1.4rem;
+        }
+        .hero-content p {
+            font-size: 0.95rem;
+        }
+        .cta-button {
+            font-size: 0.98rem;
+            padding: 12px 16px;
+            border-radius: 22px;
+            margin-bottom: 24px;
+        }
+        .slider-dots {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            bottom: 8px;
+        }
+        .features {
+            margin-top: 0 !important;
+        }
+    }
+</style>
+{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Deteksi Penyakit Pisang Lebih Efektif  Bersama <span>PisaLab.id</span></h1>
+        <p>PisaLab.id adalah sistem cerdas yang mampu mengidentifikasi penyakit pada tanaman pisang melalui citra. Menggunakan metode LVQ, PisaLab.id memberikan hasil diagnosis yang akurat dan cepat, mendukung petani dan peneliti dalam menjaga kesehatan tanaman pisang.</p>
+        <a href="{{ url_for('identifikasi') }}" class="cta-button">Identifikasi Sekarang</a>
+    </div>
+    <div class="slider-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+    </div>
+</section>
+<!-- Features Section -->
+<section class="features">
+    <div class="features-container">
+        <img src="/static/bintang.png" alt="Sparkle" class="sparkle">
+        <div class="features-content">
+            <h2 class="features-title">Fitur Unggulan</h2>
+            <ul class="features-list">
+                <li>Deteksi berbasis gambar digital (image classification).</li>
+                <li>Akurasi dengan metode pembelajaran LVQ.</li>
+                <li>Proses cepat dan user-friendly, hanya dengan upload gambar.</li>
+                <li>Dukungan dari dataset citra daun pisang yang telah di-label secara ilmiah.</li>
+            </ul>
+        </div>
+        <div class="features-image" style="position: relative; display: flex; align-items: center; justify-content: flex-end;">
+            <div class="circle-bg"></div>
+            <img src="/static/pisangmuda.png" alt="Banana Plant" class="banana-img">
+        </div>
+    </div>
+</section>
+{% endblock %}

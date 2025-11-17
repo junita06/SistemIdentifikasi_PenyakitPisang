@@ -1,0 +1,25 @@
+1. Library Umum:
+- os: Mengatur path file, membuat folder, memeriksa keberadaan file.
+- sys: Mengatur output terminal agar juga disimpan ke file menggunakan class Tee.
+- random: Digunakan untuk memilih data secara acak saat inisialisasi prototipe pada LVQ.
+- numpy (np): Untuk manipulasi data numerik, array, dan operasi matematis seperti mean, std, norm, argmin, dll.
+- pandas (pd): Membaca dan memproses dataset dari file CSV (fitur_dataset.csv).
+
+2. Pengolahan Citra:
+- PIL.Image: Membuka, resize, dan konversi mode gambar (RGB, grayscale).
+- cv2 (OpenCV): Deteksi wajah, pembacaan gambar, konversi HSV, segmentasi warna daun, validasi gambar input.
+- skimage.feature.graycomatrix, graycoprops: Ekstraksi fitur tekstur GLCM: contrast, energy, homogeneity.
+- skimage.color.rgb2gray: Konversi gambar RGB ke grayscale.
+- skimage.util.img_as_ubyte: Konversi citra ke format 8-bit yang dibutuhkan untuk GLCM.
+
+3. Pratraining dan Normalisasi Data:
+- sklearn.preprocessing.StandardScaler: Normalisasi fitur agar tidak bias karena skala berbeda.
+- sklearn.preprocessing.LabelEncoder: Mengubah label string menjadi angka untuk proses klasifikasi.
+
+4. Aplikasi Web (Flask):
+- flask.Flask, render_template, request, redirect, url_for, jsonify: Membuat aplikasi web dan menangani file upload.
+- werkzeug.utils.secure_filename: Mengamankan nama file yang diunggah agar tidak berbahaya.
+
+5. Custom Module/Script:
+- extract_features: Modul untuk mengekstrak fitur warna dan tekstur dari citra daun pisang.
+- lvq: Modul implementasi Learning Vector Quantization (LVQ) sebagai algoritma klasifikasi utama.

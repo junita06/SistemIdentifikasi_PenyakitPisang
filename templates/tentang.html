@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Tentang | PisaLab.id{% endblock %}
+
+{% block head %}
+<style>
+    .about-hero {
+        width: 100%;
+        background: linear-gradient(120deg, #eafbe6 0%, #fff 100%);
+        min-height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 0 24px 0;
+        position: relative;
+        text-align: center;
+    }
+    .about-hero-title {
+        font-size: 2.3rem;
+        font-weight: 800;
+        color: #164C32;
+        margin-bottom: 12px;
+    }
+    .about-hero-desc {
+        font-size: 1.15rem;
+        color: #3a3a3a;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 400;
+    }
+    .about-cards-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 32px;
+        justify-items: center;
+        align-items: stretch;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 32px 0 48px 0;
+    }
+    .about-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(22,76,50,0.10);
+        padding: 32px 28px 28px 28px;
+        flex: 1 1 320px;
+        min-width: 260px;
+        max-width: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.18s, box-shadow 0.18s;
+        position: relative;
+    }
+    .about-card:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 8px 32px rgba(22,76,50,0.16);
+    }
+    .about-card-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FFE600 60%, #eafbe6 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: #164C32;
+        box-shadow: 0 2px 8px rgba(22,76,50,0.08);
+    }
+    .about-card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .about-card-desc {
+        font-size: 1.05rem;
+        color: #3a3a3a;
+        text-align: center;
+        margin-bottom: 0;
+    }
+    @media (max-width: 900px) {
+        .about-cards-container {
+            grid-template-columns: 1fr;
+            grid-template-rows: none;
+            gap: 22px;
+            padding: 24px 0 32px 0;
+        }
+        .about-card {
+            max-width: 98vw;
+            min-width: 0;
+            margin: 0 auto;
+        }
+    }
+    @media (max-width: 600px) {
+        .about-hero-title {
+            font-size: 1.3rem;
+        }
+        .about-hero-desc {
+            font-size: 1rem;
+        }
+        .about-card {
+            padding: 22px 10px 18px 10px;
+        }
+        .about-card-title {
+            font-size: 1.08rem;
+        }
+        .about-card-desc {
+            font-size: 0.97rem;
+        }
+    }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <div>
+        <div class="about-hero-title">Tentang PisaLab.id</div>
+        <div class="about-hero-desc">
+            PisaLab.id adalah platform cerdas untuk <b>identifikasi penyakit tanaman pisang</b> secara otomatis dan cepat menggunakan teknologi pengolahan citra dan machine learning. Kami hadir untuk membantu petani, peneliti, dan masyarakat dalam menjaga kesehatan tanaman pisang.
+        </div>
+    </div>
+</div>
+<div class="about-cards-container">
+    <div class="about-card">
+        <div class="about-card-icon"><i class="fa fa-leaf"></i></div>
+        <div class="about-card-title">Deteksi Otomatis</div>
+        <div class="about-card-desc">Cukup unggah foto tanaman pisang, sistem kami akan menganalisis dan mengidentifikasi penyakit secara otomatis tanpa perlu keahlian khusus.</div>
+    </div>
+    <div class="about-card">
+        <div class="about-card-icon"><i class="fa fa-bolt"></i></div>
+        <div class="about-card-title">Cepat & Akurat</div>
+        <div class="about-card-desc">Didukung metode <b>Learning Vector Quantization (LVQ)</b> dan dataset terverifikasi, hasil diagnosis lebih cepat dan akurat.</div>
+    </div>
+    <div class="about-card">
+        <div class="about-card-icon"><i class="fa fa-users"></i></div>
+        <div class="about-card-title">Mudah Digunakan</div>
+        <div class="about-card-desc">Antarmuka ramah pengguna, bisa diakses dari perangkat apapun, cocok untuk petani, peneliti, maupun masyarakat umum.</div>
+    </div>
+    <div class="about-card">
+        <div class="about-card-icon"><i class="fa fa-shield"></i></div>
+        <div class="about-card-title">Dukungan Ilmiah</div>
+        <div class="about-card-desc">Dataset citra tanaman pisang telah di-label secara ilmiah dan sistem terus dikembangkan bersama para ahli pertanian.</div>
+    </div>
+</div>
+{% endblock %}

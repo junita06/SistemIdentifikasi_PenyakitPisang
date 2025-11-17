@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+
+{% block title %}Perbandingan Variasi Gambar | PisaLab.id{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #f8faf7;
+    }
+    .perbandingan-bg {
+        min-height: 80vh;
+        background: linear-gradient(135deg, #f8faf7 0%, #eafbe6 100%);
+        padding: 40px 20px;
+    }
+    .perbandingan-card {
+        background: #fff;
+        border-radius: 32px;
+        box-shadow: 0 15px 40px rgba(22,76,50,0.15);
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px;
+        color: #164C32;
+        border: 4px solid #eafbe6;
+        overflow: hidden;
+    }
+    .perbandingan-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #164C32;
+        margin-bottom: 20px;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+    .perbandingan-subtitle {
+        font-size: 1.1rem;
+        color: #219150;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .original-section {
+        background: linear-gradient(135deg, #e8f5e8 0%, #d4f5d0 100%);
+        border: 2px solid #219150;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .original-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 15px;
+    }
+    .original-image {
+        width: 200px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 3px solid #219150;
+        margin: 0 auto 15px auto;
+        display: block;
+    }
+    .variations-container {
+        margin-bottom: 30px;
+    }
+    .variations-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .variations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+    .variation-card {
+        background: #f8faf7;
+        border: 2px solid #eafbe6;
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    .variation-card:hover {
+        border-color: #219150;
+        background: #eafbe6;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(22,76,50,0.15);
+    }
+    .variation-number {
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        background: #219150;
+        color: #fff;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+    .variation-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        border: 2px solid #219150;
+    }
+    .variation-type {
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+    }
+    .variation-description {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 10px;
+        line-height: 1.4;
+    }
+    .variation-prediction {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #219150;
+        margin-bottom: 5px;
+    }
+    .variation-filename {
+        font-size: 0.8rem;
+        color: #888;
+        font-style: italic;
+    }
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(22,76,50,0.1);
+    }
+    .comparison-table th {
+        background: linear-gradient(135deg, #164C32 0%, #219150 100%);
+        color: #fff;
+        padding: 18px 15px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+    }
+    .comparison-table td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #eafbe6;
+        font-size: 1rem;
+    }
+    .comparison-table tr:nth-child(even) {
+        background: #f8faf7;
+    }
+    .comparison-table tr:hover {
+        background: #eafbe6;
+    }
+    .prediction-cell {
+        font-weight: 600;
+        color: #164C32;
+    }
+    .btn-back {
+        background: linear-gradient(135deg, #164C32 0%, #219150 100%);
+        color: #fff;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 16px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(22,76,50,0.15);
+    }
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(22,76,50,0.2);
+        background: linear-gradient(135deg, #219150 0%, #164C32 100%);
+    }
+    .btn-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .info-box {
+        background: #e3f2fd;
+        border: 2px solid #2196f3;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .info-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1565c0;
+        margin-bottom: 10px;
+    }
+    .info-text {
+        font-size: 0.95rem;
+        color: #1565c0;
+        line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+        .perbandingan-card {
+            max-width: 95vw;
+            padding: 25px 15px;
+            border-radius: 24px;
+        }
+        .perbandingan-title {
+            font-size: 1.8rem;
+        }
+        .original-image {
+            width: 150px;
+            height: 120px;
+        }
+        .variations-grid {
+            grid-template-columns: 1fr;
+        }
+        .variation-image {
+            height: 120px;
+        }
+        .comparison-table {
+            font-size: 0.9rem;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px 8px;
+        }
+    }
+</style>
+
+<div class="perbandingan-bg">
+    <div class="perbandingan-card">
+        <div class="perbandingan-title">🖼️ Perbandingan Visual 5 Variasi</div>
+        <div class="perbandingan-subtitle">
+            Tampilan visual dari 5 variasi gambar yang dibuat secara otomatis untuk pengujian ketahanan model
+        </div>
+        
+        <div class="original-section">
+            <div class="original-title">📸 Gambar Asli</div>
+            <img src="{{ original_image }}" alt="Original Image" class="original-image">
+            <div style="font-weight: 600; color: #164C32;">Gambar yang diupload untuk pengujian</div>
+        </div>
+        
+        <div class="info-box">
+            <div class="info-title">ℹ️ Informasi Variasi</div>
+            <div class="info-text">
+                Sistem telah membuat 5 variasi gambar dari gambar asli dengan modifikasi yang berbeda-beda. 
+                Setiap variasi diuji untuk melihat ketahanan model dalam berbagai kondisi pencahayaan, sudut, dan kualitas gambar.
+            </div>
+        </div>
+        
+        <div class="variations-container">
+            <div class="variations-title">🔄 5 Variasi Gambar yang Dibuat</div>
+            <div class="variations-grid">
+                {% for result in test_results.results %}
+                <div class="variation-card">
+                    <div class="variation-number">{{ result.no }}</div>
+                    <img src="/static/test_variations/{{ result.nama_file }}" alt="{{ result.suasana }}" class="variation-image">
+                    <div class="variation-type">{{ result.suasana }}</div>
+                    <div class="variation-description">
+                        {% if result.suasana == 'Asli' %}
+                            Gambar tanpa modifikasi apapun
+                        {% elif result.suasana == 'Pencahayaan' %}
+                            Brightness dikurangi 40% untuk simulasi kondisi redup
+                        {% elif result.suasana == 'Sudut miring' %}
+                            Gambar dirotasi 15° untuk simulasi sudut pengambilan
+                        {% elif result.suasana == 'Blur ringan' %}
+                            Gaussian blur radius 1.5 untuk simulasi gambar tidak fokus
+                        {% elif result.suasana == 'Kontras tinggi' %}
+                            Kontras ditingkatkan 80% untuk simulasi kondisi terang
+                        {% endif %}
+                    </div>
+                    <div class="variation-prediction">Prediksi: {{ result.prediksi }}</div>
+                    <div class="variation-filename">{{ result.nama_file }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Variasi</th>
+                    <th>Deskripsi Modifikasi</th>
+                    <th>Nama File</th>
+                    <th>Prediksi Model</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in test_results.results %}
+                <tr>
+                    <td>{{ result.no }}</td>
+                    <td>{{ result.suasana }}</td>
+                    <td>
+                        {% if result.suasana == 'Asli' %}
+                            Tanpa modifikasi
+                        {% elif result.suasana == 'Pencahayaan' %}
+                            Brightness -40%
+                        {% elif result.suasana == 'Sudut miring' %}
+                            Rotasi 15°
+                        {% elif result.suasana == 'Blur ringan' %}
+                            Gaussian blur 1.5
+                        {% elif result.suasana == 'Kontras tinggi' %}
+                            Kontras +80%
+                        {% endif %}
+                    </td>
+                    <td>{{ result.nama_file }}</td>
+                    <td class="prediction-cell">{{ result.prediksi }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="btn-container">
+            <a href="/pengujian" class="btn-back">🔄 Pengujian Baru</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

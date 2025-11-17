@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+
+{% block title %}Hasil Pengujian | PisaLab.id{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #f8faf7;
+    }
+    .hasil-pengujian-bg {
+        min-height: 80vh;
+        background: linear-gradient(135deg, #f8faf7 0%, #eafbe6 100%);
+        padding: 40px 20px;
+    }
+    .hasil-pengujian-card {
+        background: #fff;
+        border-radius: 32px;
+        box-shadow: 0 15px 40px rgba(22,76,50,0.15);
+        max-width: 1000px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px;
+        color: #164C32;
+        border: 4px solid #eafbe6;
+        overflow: hidden;
+    }
+    .hasil-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #164C32;
+        margin-bottom: 20px;
+        text-align: center;
+        letter-spacing: 1px;
+    }
+    .hasil-subtitle {
+        font-size: 1.1rem;
+        color: #219150;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .image-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .original-image {
+        width: 150px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 3px solid #219150;
+    }
+    .expected-class {
+        background: linear-gradient(135deg, #219150 0%, #164C32 100%);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+    .accuracy-summary {
+        background: linear-gradient(135deg, #e8f5e8 0%, #d4f5d0 100%);
+        border: 2px solid #219150;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .accuracy-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 10px;
+    }
+    .accuracy-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #219150;
+        margin-bottom: 10px;
+    }
+    .accuracy-details {
+        font-size: 1rem;
+        color: #164C32;
+    }
+    .results-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(22,76,50,0.1);
+    }
+    .results-table th {
+        background: linear-gradient(135deg, #164C32 0%, #219150 100%);
+        color: #fff;
+        padding: 18px 15px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+    }
+    .results-table td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #eafbe6;
+        font-size: 1rem;
+    }
+    .results-table tr:nth-child(even) {
+        background: #f8faf7;
+    }
+    .results-table tr:hover {
+        background: #eafbe6;
+    }
+    .result-correct {
+        color: #219150;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    .result-incorrect {
+        color: #e74c3c;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    .btn-back {
+        background: linear-gradient(135deg, #164C32 0%, #219150 100%);
+        color: #fff;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 16px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(22,76,50,0.15);
+    }
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(22,76,50,0.2);
+        background: linear-gradient(135deg, #219150 0%, #164C32 100%);
+    }
+    .btn-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .variations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    .variation-item {
+        background: #f8faf7;
+        border: 2px solid #eafbe6;
+        border-radius: 16px;
+        padding: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    .variation-item:hover {
+        border-color: #219150;
+        background: #eafbe6;
+    }
+    .variation-type {
+        font-weight: 700;
+        color: #164C32;
+        margin-bottom: 8px;
+    }
+    .variation-result {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+    @media (max-width: 768px) {
+        .hasil-pengujian-card {
+            max-width: 95vw;
+            padding: 25px 15px;
+            border-radius: 24px;
+        }
+        .hasil-title {
+            font-size: 1.8rem;
+        }
+        .image-info {
+            flex-direction: column;
+            gap: 15px;
+        }
+        .original-image {
+            width: 120px;
+            height: 80px;
+        }
+        .results-table {
+            font-size: 0.9rem;
+        }
+        .results-table th,
+        .results-table td {
+            padding: 12px 8px;
+        }
+        .variations-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="hasil-pengujian-bg">
+    <div class="hasil-pengujian-card">
+        <div class="hasil-title">📊 Hasil Pengujian Akurasi</div>
+        <div class="hasil-subtitle">
+            Hasil pengujian model dengan 5 variasi kondisi gambar berbeda
+        </div>
+        
+        <div class="image-info">
+            <img src="{{ original_image }}" alt="Original Image" class="original-image">
+            <div class="expected-class">
+                Kelas Diharapkan: {{ expected_class }}
+            </div>
+        </div>
+        
+        <div class="accuracy-summary">
+            <div class="accuracy-title">Akurasi Keseluruhan</div>
+            <div class="accuracy-value">{{ "%.1f"|format(test_results.accuracy) }}%</div>
+            <div class="accuracy-details">
+                {{ test_results.correct_predictions }} dari {{ test_results.total_tests }} prediksi benar
+            </div>
+        </div>
+        
+        <div class="variations-grid">
+            {% for result in test_results.results %}
+            <div class="variation-item">
+                <div class="variation-type">{{ result.suasana }}</div>
+                <div class="variation-result {{ 'result-correct' if result.is_correct else 'result-incorrect' }}">
+                    {{ result.hasil }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama File</th>
+                    <th>Suasana</th>
+                    <th>Prediksi</th>
+                    <th>Hasil</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in test_results.results %}
+                <tr>
+                    <td>{{ result.no }}</td>
+                    <td>{{ result.nama_file }}</td>
+                    <td>{{ result.suasana }}</td>
+                    <td>{{ result.prediksi }}</td>
+                    <td class="{{ 'result-correct' if result.is_correct else 'result-incorrect' }}">
+                        {{ result.hasil }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="btn-container">
+            <a href="/pengujian" class="btn-back">🔄 Pengujian Baru</a>
+        </div>
+    </div>
+</div>
+{% endblock %} 
